@@ -1,32 +1,36 @@
 // src/context/ThemeContext.js
+
 import React, { createContext, useState, useEffect } from "react";
 
 export const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
+
   const [theme, setTheme] = useState("dark");
 
-  // Apply saved theme on mount
+  // Load saved theme when app starts
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
+
     if (savedTheme) {
       setTheme(savedTheme);
-      document.body.className = savedTheme; // Apply to body
-    } else {
-      document.body.className = theme; // Default theme
     }
   }, []);
 
+  // Apply theme whenever it changes
+  useEffect(() => {
+    document.body.className = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-    document.body.className = newTheme; // Update body class
-    localStorage.setItem("theme", newTheme); // Persist
+    setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
   };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children} {/* No wrapper div needed */}
+      {children}
     </ThemeContext.Provider>
   );
+
 };

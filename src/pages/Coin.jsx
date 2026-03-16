@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import {
   fetchCoinById,
@@ -20,17 +20,30 @@ import "./Coin.css";
 ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement);
 
 function Coin() {
+
   const { id } = useParams();
 
   const [coin, setCoin] = useState(null);
   const [chartData, setChartData] = useState(null);
 
-  const loadCoin = async () => {
-    const data = await fetchCoinById(id);
-    setCoin(data);
-  };
+  /* =========================
+  LOAD COIN DATA
+  ========================= */
 
-  const loadChart = async () => {
+  const loadCoin = useCallback(async () => {
+
+    const data = await fetchCoinById(id);
+
+    setCoin(data);
+
+  }, [id]);
+
+  /* =========================
+  LOAD CHART DATA
+  ========================= */
+
+  const loadChart = useCallback(async () => {
+
     const data = await fetchCoinChart(id);
 
     if (!data) return;
@@ -49,9 +62,15 @@ function Coin() {
         },
       ],
     });
-  };
+
+  }, [id]);
+
+  /* =========================
+  FETCH DATA
+  ========================= */
 
   useEffect(() => {
+
     loadCoin();
     loadChart();
 
@@ -60,7 +79,8 @@ function Coin() {
     }, 10000);
 
     return () => clearInterval(interval);
-  }, [id]);
+
+  }, [loadCoin, loadChart]);
 
   if (!coin) return <p className="loading">Loading coin...</p>;
 
@@ -68,17 +88,21 @@ function Coin() {
     <div className="coin-page">
 
       <div className="coin-header">
+
         <img src={coin.image.large} alt="" />
 
         <h1>{coin.name}</h1>
 
         <h2>${coin.market_data.current_price.usd}</h2>
+
       </div>
 
       {chartData && (
+
         <div className="chart-container">
           <Line data={chartData} />
         </div>
+
       )}
 
       <div
@@ -87,6 +111,7 @@ function Coin() {
           __html: coin.description.en.slice(0, 400),
         }}
       ></div>
+
     </div>
   );
 }

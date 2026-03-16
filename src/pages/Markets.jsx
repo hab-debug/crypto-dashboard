@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { fetchCoins } from "../api/cryptoApi";
 import { Link } from "react-router-dom";
 import "./Markets.css";
@@ -8,7 +8,6 @@ function Markets() {
   const [coins, setCoins] = useState([]);
   const [filteredCoins, setFilteredCoins] = useState([]);
   const [page, setPage] = useState(1);
-  const [sortKey, setSortKey] = useState("market_cap");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -16,11 +15,12 @@ function Markets() {
   FETCH COINS
   ========================= */
 
-  const loadCoins = async () => {
+  const loadCoins = useCallback(async () => {
 
     setLoading(true);
 
     try {
+
       const data = await fetchCoins(page);
 
       if (!data) return;
@@ -29,19 +29,24 @@ function Markets() {
       setFilteredCoins(data);
 
     } catch (error) {
+
       console.error("Error loading coins:", error);
+
     }
 
     setLoading(false);
-  };
+
+  }, [page]);
 
   /* =========================
   INITIAL LOAD + PAGE CHANGE
   ========================= */
 
   useEffect(() => {
+
     loadCoins();
-  }, [page]);
+
+  }, [loadCoins]);
 
   /* =========================
   AUTO REFRESH (30 seconds)
@@ -55,7 +60,7 @@ function Markets() {
 
     return () => clearInterval(interval);
 
-  }, [page]);
+  }, [loadCoins]);
 
   /* =========================
   SEARCH FILTER
@@ -76,8 +81,6 @@ function Markets() {
   ========================= */
 
   const sortCoins = (key) => {
-
-    setSortKey(key);
 
     const sorted = [...filteredCoins].sort((a, b) => {
 
@@ -113,21 +116,15 @@ function Markets() {
 
       <div className="sort-buttons">
 
-        <button
-          onClick={() => sortCoins("current_price")}
-        >
+        <button onClick={() => sortCoins("current_price")}>
           Sort by Price
         </button>
 
-        <button
-          onClick={() => sortCoins("market_cap")}
-        >
+        <button onClick={() => sortCoins("market_cap")}>
           Sort by Market Cap
         </button>
 
-        <button
-          onClick={() => sortCoins("price_change_percentage_24h")}
-        >
+        <button onClick={() => sortCoins("price_change_percentage_24h")}>
           Sort by 24h Change
         </button>
 
