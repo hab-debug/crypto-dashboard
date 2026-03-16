@@ -1,0 +1,243 @@
+/* =========================
+NAVBAR BASE
+========================= */
+
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 25px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  /* Light mode default */
+  background: #ffffff;
+  border-bottom: 1px solid #e6e6e6;
+  color: #111;
+  transition: all 0.3s ease;
+}
+
+/* DARK MODE */
+body.dark .navbar {
+  background: #1f1f1f;
+  border-bottom: 1px solid #333;
+  color: #eee;
+}
+
+body.dark .nav-links a {
+  color: #eee;
+}
+
+body.dark .nav-links a:hover {
+  color: #4fa3f7;
+}
+
+body.dark .search-container input {
+  background: #2b2b2b;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+body.dark .search-results {
+  background: #2b2b2b;
+  border: 1px solid #444;
+}
+
+body.dark .search-item:hover {
+  background: #3a3a3a;
+}
+
+body.dark .theme-toggle,
+body.dark .menu-btn {
+  background: #333;
+  color: #eee;
+}
+
+/* =========================
+LOGO
+========================= */
+
+.logo a {
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+NAV LINKS
+========================= */
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #2f80ed;
+}
+
+/* =========================
+SEARCH
+========================= */
+
+.search-container {
+  position: relative;
+  width: 260px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  outline: none;
+}
+
+/* SEARCH DROPDOWN */
+.search-results {
+  position: absolute;
+  top: 40px;
+  left: 0;
+
+  width: 100%;
+  background: #fff;
+
+  border: 1px solid #eee;
+  border-radius: 6px;
+
+  max-height: 250px;
+  overflow-y: auto;
+
+  z-index: 2000;
+}
+
+.search-item {
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.search-item:hover {
+  background: #f4f4f4;
+}
+
+.search-item img {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================
+NAVBAR ACTIONS
+========================= */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* THEME BUTTON */
+
+.theme-toggle {
+  border: none;
+  background: #f3f3f3;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: #f3f3f3;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* =========================
+TABLET
+========================= */
+
+@media (max-width: 992px) {
+  .search-container {
+    width: 200px;
+  }
+}
+
+/* =========================
+SMALL TABLET
+========================= */
+
+@media (max-width: 768px) {
+  .search-container {
+    display: none;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+
+    width: 100%;
+    background: inherit;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #eee;
+
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .logo a {
+    font-size: 18px;
+  }
+
+  .theme-toggle {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+}

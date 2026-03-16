@@ -1,0 +1,50 @@
+.trending {
+  margin: 20px 0;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.trending-slider {
+  display: flex;
+  gap: 20px;
+}
+
+.trend-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(34,197,94,0.2), rgba(16,163,74,0.2));
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.trend-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+}
+
+.trend-card img {
+  width: 50px;
+  margin-bottom: 8px;
+}
+
+.trend-card p {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.trend-card span {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .trending-slider {
+    gap: 15px;
+  }
+}

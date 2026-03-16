@@ -1,0 +1,220 @@
+/* =========================
+PORTFOLIO PAGE
+========================= */
+
+.portfolio-page {
+  padding: 40px 0;
+}
+
+.portfolio-page h1 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.portfolio-page h2 {
+  text-align: center;
+  font-size: 22px;
+  margin: 25px 0;
+}
+
+/* =========================
+PORTFOLIO FORM
+========================= */
+
+.portfolio-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.portfolio-form select,
+.portfolio-form input {
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+}
+
+.portfolio-form select {
+  min-width: 180px;
+}
+
+.portfolio-form input {
+  width: 120px;
+}
+
+.portfolio-form button {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #2f80ed;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.portfolio-form button:hover {
+  background: #1e65c6;
+}
+
+/* =========================
+TABLE WRAPPER (FIXES MOBILE)
+========================= */
+
+.portfolio-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* =========================
+PORTFOLIO TABLE
+========================= */
+
+.portfolio-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* =========================
+TABLE HEADER
+========================= */
+
+.portfolio-table thead {
+  background: #f7f7f7;
+}
+
+.portfolio-table th {
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 14px;
+  color: #555;
+  font-weight: 600;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* =========================
+TABLE BODY
+========================= */
+
+.portfolio-table td {
+  padding: 14px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.portfolio-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* =========================
+DARK MODE SUPPORT
+========================= */
+
+body.dark .portfolio-table {
+  background: #1f2937;
+}
+
+body.dark .portfolio-table thead {
+  background: #273244;
+}
+
+body.dark .portfolio-table th {
+  color: #d1d5db;
+  border-bottom: 1px solid #374151;
+}
+
+body.dark .portfolio-table td {
+  border-bottom: 1px solid #374151;
+  color: #f3f4f6;
+}
+
+body.dark .portfolio-table tbody tr:hover {
+  background: #273244;
+}
+
+body.dark .portfolio-form input,
+body.dark .portfolio-form select {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+/* =========================
+TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 992px) {
+
+  .portfolio-page h1 {
+    font-size: 26px;
+  }
+
+  .portfolio-page h2 {
+    font-size: 20px;
+  }
+
+  .portfolio-table th,
+  .portfolio-table td {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+}
+
+/* =========================
+SMALL TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+  .portfolio-form {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 360px;
+    margin: auto;
+  }
+
+  .portfolio-form select,
+  .portfolio-form input,
+  .portfolio-form button {
+    width: 100%;
+  }
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .portfolio-page {
+    padding: 25px 0;
+  }
+
+  .portfolio-page h1 {
+    font-size: 22px;
+  }
+
+  .portfolio-page h2 {
+    font-size: 18px;
+  }
+
+  .portfolio-table th,
+  .portfolio-table td {
+    font-size: 12px;
+  }
+
+}

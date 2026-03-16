@@ -1,0 +1,356 @@
+/* =========================
+PAGE CONTAINER
+========================= */
+
+.markets {
+  padding: 30px 0;
+}
+
+.markets h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* =========================
+SORT BUTTONS
+========================= */
+
+.sort-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.sort-buttons button {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.sort-buttons button:hover {
+  background: #2f80ed;
+  color: #ffffff;
+  border-color: #2f80ed;
+}
+
+/* =========================
+TABLE WRAPPER
+========================= */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* =========================
+TABLE
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+thead {
+  background: #f7f7f7;
+}
+
+th {
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 14px;
+  color: #555;
+  font-weight: 600;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+/* =========================
+COIN LINK
+========================= */
+
+.coin-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+}
+
+.coin-link img {
+  width: 22px;
+  height: 22px;
+}
+
+/* =========================
+PRICE COLORS
+========================= */
+
+.green {
+  color: #16c784;
+  font-weight: 600;
+}
+
+.red {
+  color: #ea3943;
+  font-weight: 600;
+}
+
+/* =========================
+SPARKLINE MINI CHART
+========================= */
+
+.sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 30px;
+}
+
+.sparkline span {
+  width: 3px;
+  background: #2f80ed;
+  border-radius: 2px;
+}
+
+/* =========================
+TABLE ROW HOVER
+========================= */
+
+tbody tr:hover {
+  background: #fafafa;
+}
+
+/* =========================
+PAGINATION
+========================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.pagination button {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover {
+  background: #2f80ed;
+  color: #ffffff;
+  border-color: #2f80ed;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+DARK MODE SUPPORT
+========================= */
+
+body.dark table {
+  background: #1f2937;
+}
+
+body.dark thead {
+  background: #273244;
+}
+
+body.dark th {
+  color: #d1d5db;
+  border-bottom: 1px solid #374151;
+}
+
+body.dark td {
+  border-bottom: 1px solid #374151;
+}
+
+body.dark .coin-link {
+  color: #f3f4f6;
+}
+
+body.dark tbody tr:hover {
+  background: #273244;
+}
+
+body.dark .sort-buttons button {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+body.dark .pagination button {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+/* =========================
+TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 992px) {
+
+  .markets h1 {
+    font-size: 26px;
+  }
+
+  th,
+  td {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+}
+
+/* =========================
+SMALL TABLETS
+========================= */
+
+@media (max-width: 768px) {
+
+  .sort-buttons {
+    gap: 8px;
+  }
+
+  .sort-buttons button {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+
+  th,
+  td {
+    font-size: 12px;
+  }
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .markets h1 {
+    font-size: 22px;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  .sparkline {
+    height: 25px;
+  }
+
+  .pagination span {
+    font-size: 13px;
+  }
+
+}
+
+/* =========================
+MARKET SEARCH BAR
+========================= */
+
+.market-search {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.market-search input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: all 0.25s ease;
+  background: #ffffff;
+}
+
+/* Placeholder styling */
+
+.market-search input::placeholder {
+  color: #9ca3af;
+}
+
+/* Focus effect */
+
+.market-search input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* =========================
+DARK MODE SUPPORT
+========================= */
+
+body.dark .market-search input {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+body.dark .market-search input::placeholder {
+  color: #9ca3af;
+}
+
+/* =========================
+TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+  .market-search {
+    max-width: 100%;
+    margin: 15px 0 25px;
+  }
+
+  .market-search input {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .market-search input {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+
+}

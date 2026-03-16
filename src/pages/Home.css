@@ -1,0 +1,227 @@
+/* =========================
+GLOBAL CONTAINER
+========================= */
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* =========================
+PAGE TITLE
+========================= */
+
+.title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+/* =========================
+SECTION TITLE
+========================= */
+
+.section-title {
+  font-size: 24px;
+  margin: 40px 0 20px;
+  font-weight: 600;
+}
+
+/* =========================
+GLOBAL MARKET STATS
+========================= */
+
+.global-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #e6e6e6;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+}
+
+.stat h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #777;
+}
+
+.stat p {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================
+TRENDING COINS
+========================= */
+
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.trending-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid #eee;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, background 0.3s ease;
+}
+
+.trending-card:hover {
+  transform: translateY(-3px);
+}
+
+.trending-card img {
+  width: 35px;
+  margin-bottom: 10px;
+}
+
+.trending-card p {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+body.dark .trending-card {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+/* =========================
+TOP CRYPTO GRID
+========================= */
+
+.coin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* =========================
+DARK MODE SUPPORT
+========================= */
+
+body.dark .stat {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+body.dark .stat h3 {
+  color: #9ca3af;
+}
+
+body.dark .trending-card {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body.dark .trending-card:hover {
+  background: #273244;
+}
+
+body.dark .title,
+body.dark .section-title {
+  color: #f3f4f6;
+}
+
+/* =========================
+TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 992px) {
+
+  .global-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coin-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trending-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+/* =========================
+SMALL TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+  .title {
+    font-size: 26px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .coin-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trending-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .container {
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .global-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .coin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trending-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    padding: 15px;
+  }
+
+  .trending-card {
+    padding: 12px;
+  }
+
+}
